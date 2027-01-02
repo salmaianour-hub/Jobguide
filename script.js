@@ -22,7 +22,7 @@ function visPunkt() {
     under.hidden = under.dataset.under !== hovedemne;
   }
 
-  // Siden "Dig og job" har sine egne farver
+  // Siden "Godt at vide" har sine egne farver
   document.body.classList.toggle("pink", punkt.dataset.tema === "pink");
 
   // CV og ansøgning: viser kun den person og det trin, man er på
@@ -108,3 +108,27 @@ document.addEventListener("click", function (tryk) {
     marker(knap);
   }
 });
+
+// Højdepunkter på mobil: åbner som en story
+const story = document.querySelector(".story");
+const billeder = story.querySelectorAll(".billede");
+const frem = story.querySelector(".frem");
+const tilbage = story.querySelector(".til");
+const hoejdepunkt = document.querySelector(".hp");
+let nr = 0;
+
+function visBillede() {
+  billeder.forEach(function (billede, i) { billede.hidden = i !== nr; });
+  story.querySelectorAll(".streger i").forEach(function (streg, i) { streg.classList.toggle("set", i <= nr); });
+  story.querySelector(".linje b").textContent = billeder[nr].dataset.titel;
+  tilbage.style.visibility = nr > 0 ? "visible" : "hidden";
+  frem.textContent = nr === billeder.length - 1 ? story.dataset.luk : story.dataset.naeste;
+}
+hoejdepunkt.addEventListener("click", function () { nr = 0; visBillede(); story.showModal(); });
+frem.addEventListener("click", function () {
+  if (nr === billeder.length - 1) { story.close(); } else { nr = nr + 1; visBillede(); }
+});
+tilbage.addEventListener("click", function () { nr = nr - 1; visBillede(); });
+story.querySelector(".luk").addEventListener("click", function () { story.close(); });
+story.addEventListener("close", function () { hoejdepunkt.classList.add("set"); });
+for (const link of story.querySelectorAll("a")) { link.addEventListener("click", function () { story.close(); }); }
