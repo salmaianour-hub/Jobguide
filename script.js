@@ -55,6 +55,9 @@ function visPunkt() {
 window.addEventListener("hashchange", visPunkt);
 visPunkt();
 
+// Browseren ruller selv ned til punktet, når siden er hentet. Så vis det igen fra toppen
+window.addEventListener("load", function () { setTimeout(visPunkt, 0); });
+
 // Hvis man trykker på det samme menupunkt igen
 for (const link of document.querySelectorAll(".menu a")) {
   link.addEventListener("click", function () {
